@@ -1,0 +1,47 @@
+plugins{id 'com.android.application'}
+// Private files: they are not in git, so a fresh copy of the project needs them from the AERA source zip.
+// backup.key opens every account copy ever made. Never change or lose it.
+def need={name->def f=file("../$name");if(!f.exists())throw new GradleException("android/$name is missing. Copy it from your private AERA source zip.");f}
+def backupKey=need('backup.key').text.trim().decodeHex()
+if(backupKey.length!=32)throw new GradleException('android/backup.key must hold 64 hex characters.')
+def testing=project.property('testNo')
+def sign=new Properties();file('../release.properties').with{if(exists())withInputStream{sign.load(it)}}
+android{
+  namespace 'com.cadre.aera'
+  compileSdk 36
+  buildFeatures{buildConfig true}
+  defaultConfig{
+    applicationId 'com.cadre.aera' // permanent: Android treats another ID as another app
+    minSdk 24
+    targetSdk 36
+    versionCode 10100 // 1.1. Every release needs a higher number than the last.
+    versionName '1.1'
+    buildConfigField 'String','GOOGLE_CLIENT_ID',"\"${project.property('googleClientId')}\""
+    buildConfigField 'String','CLOUD_URL',"\"${project.property('cloudUrl')}\""
+    buildConfigField 'String','CLOUD_KEY',"\"${project.property('cloudKey')}\""
+    buildConfigField 'String','VERO_URL',"\"${project.property('veroUrl')}\""
+    buildConfigField 'byte[]','BACKUP_KEY',"{${backupKey.join(',')}}"
+  }
+  signingConfigs{
+    release{storeFile file('../release.keystore');storePassword sign.password;keyAlias 'aera';keyPassword sign.password}
+    beta{storeFile file('../test.keystore');storePassword 'aeratest';keyAlias 'aera';keyPassword 'aeratest'}
+  }
+  buildTypes{
+    release{signingConfig signingConfigs.release;minifyEnabled true;shrinkResources true;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'rules.pro'}
+    // Test builds have their own ID, so they sit next to the real AERA and never touch its data.
+    beta{initWith release;signingConfig signingConfigs.beta;applicationIdSuffix '.test';versionNameSuffix "-test${testing}";matchingFallbacks=['release']}
+  }
+  sourceSets{main{assets.srcDirs=["$buildDir/web"]}}
+  compileOptions{sourceCompatibility JavaVersion.VERSION_11;targetCompatibility JavaVersion.VERSION_11}
+}
+dependencies{
+  // Google sign-in only
+  implementation 'androidx.credentials:credentials:1.6.0'
+  implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
+  implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+  testImplementation 'junit:junit:4.13.2'
+  testImplementation 'org.json:json:20240303' // Android's own is empty in unit tests
+}
+tasks.register('copyWeb',Sync){from '../../app';into "$buildDir/web/html"}
+preBuild.dependsOn copyWeb
+gradle.taskGraph.whenReady{g->if(g.hasTask(':app:assembleRelease')){need('release.keystore');need('release.properties')}}

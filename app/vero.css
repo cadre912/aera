@@ -1,0 +1,56 @@
+/* Vero: each part is its own layer (see veroSvg) */
+.vero{position:relative;display:block;width:100%;height:100%}.vero svg,.vero .bob,.vero .eyes{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.vero .bob{animation:vbob 3.2s ease-in-out var(--t,0s) infinite}.vero .wl{transform-origin:32.5% 60%;animation:vfl .42s ease-in-out var(--t,0s) infinite alternate}.vero .wr{transform-origin:67.5% 60%;animation:vfr .42s ease-in-out var(--t,0s) infinite alternate}
+.vero .jet{transform-origin:50% 88%;animation:vjet 3.2s ease-in-out var(--t,0s) infinite}.vero .eyes{fill:#CFE8B5;transition:transform .25s var(--fxe)}.vero .bl{transform-origin:50% 42%;animation:vbl 4.6s var(--t,0s) infinite}.vero .ln{fill:none;stroke:#CFE8B5;stroke-width:3.4;stroke-linecap:round}
+.vero .d1,.vero .d2,.vero .d3{animation:vth 1s infinite}.vero .d2{animation-delay:.16s}.vero .d3{animation-delay:.32s}
+.vero.sleep .wl,.vero.sleep .wr{animation-duration:1.6s}.fly .vero .wl,.fly .vero .wr{animation-duration:.15s}
+@keyframes vbob{50%{transform:translateY(-5%)}}@keyframes vfl{from{transform:rotate(12deg)}to{transform:rotate(-16deg)}}@keyframes vfr{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
+@keyframes vjet{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:.28;transform:scale(.72)}}@keyframes vbl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes vth{0%,100%{opacity:.3}40%{opacity:1}}
+/* floating button: #vf holds the place, .vb flies, .vt leans */
+#vf{position:fixed;left:0;top:0;z-index:32;width:66px;height:66px;touch-action:none;transition:transform .5s var(--spring)}#vf.drag{transition:none}.vb,.vb::before{position:absolute;top:0;left:0;width:66px;height:66px}#vf:active .vb::before{transform:scale(.94)}
+.vb::before{content:"";top:3px;left:3px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--gold) 34%,var(--card)),var(--card) 72%);border:1px solid var(--line);box-shadow:0 10px 26px -8px rgba(30,42,34,.45)}
+.vt{position:absolute;top:-7px;left:-3px;width:72px;height:72px;transition:transform .2s}
+.vsay{position:absolute;right:76px;bottom:6px;width:max-content;max-width:min(230px,58vw);padding:11px 15px;border-radius:18px 18px 4px 18px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:550;line-height:1.35;text-align:left;transform-origin:100% 100%;animation:vsay .4s var(--spring) backwards}#vf.left .vsay{right:auto;left:76px;border-radius:18px 18px 18px 4px;transform-origin:0 100%}@keyframes vsay{from{opacity:0;transform:scale(.6)}}
+.vdrop{position:fixed;z-index:33;width:6px;height:9px;border-radius:50% 50% 55% 55%/70% 70% 40% 40%;background:#8FBAD3;opacity:0;pointer-events:none;animation:vdr .85s ease-in both}@keyframes vdr{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(96px)}}
+#vero{display:none}#vero.on{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;left:0;z-index:38;max-width:480px;margin:0 auto;background:var(--bg)}#vero.swing .vface{opacity:0}
+/* with the chat open nothing behind it is drawn */
+.vo #app,.vo nav{visibility:hidden}
+.vh{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;border-bottom:1px solid var(--line)}.vh b{display:block;font-size:18px;line-height:1.2}.vh small{color:var(--mute);font-size:13px}.vh .x{width:44px;height:44px}.vface{width:46px;height:46px;flex:none}
+.vl{flex:1;min-height:0;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column}.vl>*+*{margin-top:10px}
+.vhi{margin:auto;text-align:center;max-width:300px}.vhi .vero{width:148px;height:148px;margin:0 auto 14px}#vero h1{font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:26px}
+.vm{max-width:84%;padding:11px 15px;border-radius:20px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;flex:none}.vm.v{align-self:flex-start;background:var(--sage2);border-bottom-left-radius:6px}.vm.u{align-self:flex-end;background:var(--sage);color:var(--on);border-bottom-right-radius:6px}
+.va{align-self:stretch;flex:none}.va>*+*{margin-top:8px}.vc{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:9px 16px;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}.vc b,.vc small{display:block;overflow-wrap:anywhere}.vc small{color:var(--mute);font-size:13px}.vc em{font-style:normal;font-weight:700;color:var(--sage)}.vc.done{opacity:.55}
+.vq{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;flex:none}.vq .tab{flex:none}.vnet{display:flex;align-items:center;gap:12px;margin:0 16px 8px;padding:10px 16px;border-radius:18px;border:1.5px solid var(--gold);background:var(--card);background:color-mix(in srgb,var(--gold) 14%,var(--card));text-align:left;min-height:58px;flex:none}.vnet b,.vnet small{display:block;line-height:1.3}.vnet small{color:var(--mute);font-size:13px}.vnet em{font-style:normal;font-weight:700;color:var(--sage)}
+/* the guide */
+.gd p{margin:0 2px 8px;line-height:1.5}.gd h1{margin:8px 2px 4px}.gd ol,.gd ul{list-style:none;margin:0;padding:0}.gd ol>li{display:flex;gap:14px;padding:0 0 20px;position:relative}.gd ol>li:not(:last-child)::before{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;border-radius:2px;background:var(--line)}
+.gd .n{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;background:var(--sage2);color:var(--sage)}.gd .on .n{background:var(--gold);color:#1E2A22}.gd .ok .n{background:var(--sage);color:var(--on)}.gd li b{display:block;padding-top:4px;line-height:1.35}.gd li small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
+.mk{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:9px 10px 9px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:13px;color:var(--mute)}.mk code{font-size:13px}.mkb{position:relative;padding:7px 13px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650}
+.mkb.lt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.gd li:nth-child(2) .mkb i{animation-delay:.8s}.mkb i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--gold);opacity:0;animation:mtap 2.4s ease-out infinite}.gd li:nth-child(3) .mkb i{animation-delay:1.6s}@keyframes mtap{0%,8%{opacity:0;transform:scale(1.5)}22%{opacity:.75;transform:scale(.55)}60%,100%{opacity:0;transform:scale(1.7)}}
+.gs{display:flex;align-items:center;justify-content:center;gap:5px;flex:none;padding:11px 12px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line);background:var(--sage2);white-space:nowrap}.gs span{display:flex;align-items:center;gap:6px}.gs b{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1E2A22;display:grid;place-items:center;font-size:12px}.gs>svg{transform:rotate(-90deg);color:var(--mute);flex:none}
+.gf{flex:none;padding:12px 16px 14px;border-top:1px solid var(--line);text-align:center}.gf .linkb{margin-top:4px}.gf input{margin-bottom:10px}.gerr{margin:0 4px 12px;color:#B3503F;font-size:14px;line-height:1.4;text-align:left}:root[data-theme="dark"] .gerr{color:#E39A8B}
+.gl{border:1px solid var(--line);border-radius:18px;padding:14px 16px}.gl>b{display:block;margin-bottom:6px}.gl ul li{display:flex;align-items:center;gap:10px;padding:5px 0;line-height:1.35}.gl svg{color:var(--sage);flex:none}.gl.no svg{color:var(--gold)}.gd .gl+p{margin-top:8px;font-size:14px}
+
+.vi{display:flex;align-items:center;gap:10px;padding:8px 16px 14px;flex:none}.vi input{border-radius:99px;padding:0 18px}.vi .plus{flex:none;width:48px;height:48px}
+.dotz{display:flex;gap:5px;padding:16px}.dotz i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:vth 1s infinite}.dotz i:nth-child(2){animation-delay:.16s}.dotz i:nth-child(3){animation-delay:.32s}
+/* living sky */
+:root{--hill1:#B9C8A5;--hill2:var(--bg)}:root[data-theme="dark"]{--hill1:#24382D}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hill1:#24382D}}
+.scene{position:relative;margin:-28px -26px 0;height:440px;padding:22px 26px 0;overflow:hidden;background:linear-gradient(180deg,var(--s0) 28%,var(--s1) 88%);color:var(--si)}
+.scene>*{position:relative}.scene>.sky{position:absolute;left:50%;bottom:-2px;width:390px;height:442px;margin-left:-195px;transform:scale(var(--z,1));transform-origin:50% 100%;pointer-events:none}.sky>*{position:absolute;overflow:visible}.scene .brand{color:inherit;margin-bottom:22px}.scene .rb{background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--ink)}#app .scene h1{font-size:34px;color:inherit}.scene .sub{color:inherit;opacity:.85}
+.pot{position:absolute!important;left:50%;bottom:16px;width:178px;margin-left:-89px}.pot .pl{width:178px;height:200px;max-width:none}
+.st{left:0;top:0;width:390px;height:284px}.st.s0{opacity:.75}.st.s1{animation:vth 4s var(--t) infinite}.st.s2{animation:vth 5.6s calc(var(--t) - 2.6s) infinite}
+.orb{width:120px;height:120px}@supports (animation-timeline:scroll()){.orb{animation:par linear both;animation-timeline:scroll(root);animation-range:0 343px}}@keyframes par{to{transform:translateY(120px)}}
+.cl{opacity:.55}.c1{left:18px;top:198px;width:82px;height:30px;animation:cld 46s ease-in-out var(--t) infinite alternate}.c2{left:268px;top:122px;width:62px;height:26px;animation:cld 34s ease-in-out calc(var(--t) - 34s) infinite alternate}.hills{left:0;bottom:0;width:390px;height:142px}
+@keyframes cld{from{transform:translateX(-16px)}to{transform:translateX(38px)}}
+.ff{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,#F1DCA7 2.4px,rgba(241,220,167,.42) 3.2px,rgba(241,220,167,0) 7.5px);animation:ffm 6s ease-in-out infinite alternate,vth 2.4s infinite}@keyframes ffm{to{transform:translate(22px,-26px)}}
+.grown{padding:2px 0 6px}.set input[type=time]{width:auto}
+/* bar with a separate Add button */
+:root:not(.classic) nav{display:flex;align-items:center;gap:10px;left:16px;right:16px;padding:0;border:0;background:none;box-shadow:none}
+:root:not(.classic) #nav{flex:1;margin:0;padding:8px 6px;border:1px solid var(--line);border-radius:36px;background:var(--card);box-shadow:0 14px 34px -12px rgba(30,42,34,.35)}
+:root:not(.classic) nav>.navplus{width:64px;height:64px;margin:0;background:var(--gold)!important;color:#1E2A22!important;box-shadow:0 14px 30px -10px color-mix(in srgb,var(--gold) 80%,transparent)}
+:root:not(.classic) #nav .pill{top:12px}
+.wn-c .vero{width:46px;height:46px;flex:none}
+.still .vero *,.still .st,.still .cl,.still .ff,.still .orb,.still .dotz i,.still .vsay,.still .mkb i{animation:none!important}
+.scene.night .pot,.scene.dusk .pot{--sage:#A3B18A}
+.set>.mute{flex:none}
+/* a phone that can't keep up gets the calm version by itself (see curtain.js) */
+.lite .st,.lite .cl,.lite .ff,.lite .orb{animation:none}.lite #nav,.lite .card,.lite .list{box-shadow:none!important}
