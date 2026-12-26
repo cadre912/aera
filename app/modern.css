@@ -1,0 +1,18 @@
+/* redesign: airy, bold, soft, editorial */
+:root{--r:26px}
+#app{padding:28px 22px 136px}
+h1{font-family:Georgia,"Noto Serif",serif;font-weight:500;font-size:36px;letter-spacing:-.8px}
+h2{font-family:Georgia,"Noto Serif",serif;font-weight:500;font-size:21px}
+.brand{margin-bottom:32px}
+.rb{width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;letter-spacing:0}
+.card,.list{margin-bottom:18px}
+.btn,.tab{border-radius:99px}
+nav{left:16px;right:16px;bottom:calc(14px + var(--sab));max-width:440px;margin:0 auto;border:1px solid var(--line);border-radius:36px;padding:8px;box-shadow:0 14px 34px -12px rgba(30,42,34,.35)}
+
+/* calm look, bold headings */
+.card,.list{box-shadow:none;background:transparent;border:1px solid var(--line)}
+#app{padding-left:26px;padding-right:26px}
+#app h1,#app h2{font-family:Figtree,system-ui,sans-serif;font-weight:800}
+#app h2{margin-top:40px}
+.li,.task{min-height:72px}
+#app h1,#app h2,.li b{overflow-wrap:anywhere}

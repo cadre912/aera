@@ -1,0 +1,19 @@
+/* Vero's curtain: folds of green velvet with a gold hem. Drawn once, then only moved and squeezed. */
+#cur{position:fixed;top:0;right:0;bottom:0;left:0;z-index:39;overflow:hidden}#cur.thru{pointer-events:none}
+/* the leaving screen stays in front of the new one, held still, until the curtain has closed. What moves on the new screen waits for the curtain to open. */
+#app.was{position:fixed;left:0;right:0;z-index:28;background:var(--bg)}#app.was::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background:var(--bg)}.wait *,.wait *::before,.wait *::after{animation-play-state:paused!important}
+.cf{position:absolute;top:0;right:0;bottom:0;left:0}.cf.m{transform:scaleX(-1)}
+.cf>*{position:absolute;top:0;left:0;height:100%;transform-origin:0 0;will-change:transform}
+.fo{background:linear-gradient(0deg,#C9A86A 9px,#7E663A 9px,#7E663A 11px,transparent 11px),radial-gradient(ellipse 6px 8px at 47% 13px,transparent 58%,#E2C78C 62%,#A98846 96%,transparent 100%),linear-gradient(180deg,rgba(8,16,11,.6),rgba(8,16,11,0) 13%,rgba(8,16,11,0) 80%,rgba(8,16,11,.4)),linear-gradient(90deg,#182920,#2A4436 13%,#3E5F4D 34%,#5A8069 48%,#42634F 62%,#2A4335 80%,#182920 93%)}
+.fo.f1{background:linear-gradient(0deg,#C9A86A 9px,#7E663A 9px,#7E663A 11px,transparent 11px),radial-gradient(ellipse 6px 8px at 47% 13px,transparent 58%,#E2C78C 62%,#A98846 96%,transparent 100%),linear-gradient(180deg,rgba(8,16,11,.6),rgba(8,16,11,0) 13%,rgba(8,16,11,0) 80%,rgba(8,16,11,.4)),linear-gradient(90deg,#182920,#35523F 20%,#4C6F5B 38%,#3A5947 56%,#243B2F 76%,#182920 93%)}
+.fo.f2{background:linear-gradient(0deg,#C9A86A 9px,#7E663A 9px,#7E663A 11px,transparent 11px),radial-gradient(ellipse 6px 8px at 47% 13px,transparent 58%,#E2C78C 62%,#A98846 96%,transparent 100%),linear-gradient(180deg,rgba(8,16,11,.6),rgba(8,16,11,0) 13%,rgba(8,16,11,0) 80%,rgba(8,16,11,.4)),linear-gradient(90deg,#182920,#243C30 22%,#3B5B49 46%,#547862 60%,#365443 74%,#182920 93%)}
+.cf .ld{overflow:visible}.tr{width:46px;background:linear-gradient(90deg,#182920,#2F4C3C 12px,#C9A86A 13px,#F1DCA7 15px,#B08E50 18px,rgba(10,18,13,.34) 19px,rgba(10,18,13,0) 46px)}
+.cf .rod{width:100%;height:7px;background:linear-gradient(180deg,#F1DCA7,#C9A86A 45%,#8A6F3D);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.cv,.cs{position:absolute;top:0;left:0;will-change:transform,opacity}.cv{width:72px;height:72px}.cs{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#FFF6DC 25%,rgba(241,220,167,.75) 45%,rgba(241,220,167,0) 70%)}
+/* Android browser engines from before 2023 have no color-mix(), and drop the whole background it is used in */
+@supports not (color:color-mix(in srgb,red,blue)){
+.hero{background:linear-gradient(150deg,var(--hero-a),var(--hero-b))}
+.plantp{background:var(--sage2)}
+.sw{box-shadow:inset 0 0 0 1.5px var(--mute)}.sw.on{box-shadow:none}
+.vb::before,.vnet,.scene .rb{background:var(--card)}
+}

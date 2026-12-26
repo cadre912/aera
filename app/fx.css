@@ -1,0 +1,47 @@
+/* AERA fx: one motion system. Spring or ease-out, interruptible, off with reduced motion.
+   Only transform and opacity (and translate/scale/rotate) may be animated. The phone’s graphics chip plays those without repainting, which keeps them at full speed. tests/run.js motion enforces it. */
+:root{--fxe:cubic-bezier(.22,1,.36,1);--fxs:cubic-bezier(.34,1.45,.5,1)}
+/* ---- native feel ---- */
+*{scrollbar-width:none;-webkit-user-drag:none}::-webkit-scrollbar{display:none;width:0;height:0}
+a{color:inherit;text-decoration:none}button,.set,.tab,.btn,.li{cursor:default;-webkit-user-select:none;user-select:none}
+textarea{font-size:16px}.lg{display:block;flex:none}#boot img{animation:breathe 1.6s ease-in-out infinite}
+.tab{min-height:48px}.seg button{min-height:44px}.badge::before,.i-btn::before{content:"";position:absolute;top:-8px;right:-8px;bottom:-8px;left:-8px}.badge,.i-btn{position:relative}
+.btn,.set,.tab,.li,#menu button{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:0;pointer-events:none}
+/* 1 toggle squash (knob animated in fx.js) */
+.sw::after{transform-origin:50% 50%}
+/* 2 hold to confirm */
+.btn.hold{touch-action:none;overflow:hidden;position:relative}.btn.hold .hf{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.28);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.btn.hold span{position:relative}
+/* 3 magnetic */
+.mag{translate:var(--mx,0) var(--my,0);transition:translate .5s var(--fxs)}.mag .fxl{display:inline-flex;align-items:center;gap:8px;translate:var(--lx,0) var(--ly,0);transition:translate .5s var(--fxs)}
+.mag.trk,.mag.trk .fxl{transition-duration:.12s;transition-timing-function:var(--fxe)}
+/* 4 pill glide */
+.seg i{transition:none}
+/* 5 one band of light passes over a new screen */
+#app.in::after{content:"";position:fixed;z-index:1;top:0;bottom:0;left:0;width:60%;pointer-events:none;background:linear-gradient(100deg,transparent 25%,color-mix(in srgb,var(--sage) 13%,transparent) 50%,transparent 75%);opacity:0;animation:fxsh .9s var(--fxe) .08s}
+@keyframes fxsh{0%{transform:translateX(-100%);opacity:1}100%{transform:translateX(230%);opacity:0}}
+/* 7 origin-aware menu: grows from the 3-dot button (origin set by openMenu) */
+#menu{transition:transform .28s var(--fxs),opacity .16s}#menu.open button{animation:fxm .3s var(--fxe) both}
+#menu.open button:nth-child(2){animation-delay:30ms}#menu.open button:nth-child(3){animation-delay:60ms}#menu.open button:nth-child(4){animation-delay:90ms}#menu.open button:nth-child(5){animation-delay:120ms}
+@keyframes fxm{from{opacity:0;transform:translateY(-4px)}}
+/* 8 search expand: the field grows out of the round button */
+.search.fx::before,.search.fx::after{content:"";position:absolute;top:0;left:0;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);pointer-events:none}
+.search.fx::before{width:100%;transform-origin:0 50%;transition:transform .34s var(--fxe),opacity .18s}.search.fx::after{width:48px;transition:opacity .18s}.search.fx.open::before{border-color:var(--sage)}.search.fx.open::after{opacity:0}.search.fx:not(.open)::before{transform:scaleX(.15);opacity:0}
+.search.fx input{position:relative;z-index:1;background:none;border-color:transparent!important;box-shadow:none!important;transition:opacity .2s}.search.fx:not(.open) input{opacity:0}.search.fx svg{z-index:2}.search.fx .x{z-index:2}.search.fx:not(.open) .x{display:none}
+/* 9 velocity bubble */
+.fxb{position:fixed;z-index:60;will-change:transform;pointer-events:none;left:0;top:0;transform-origin:50% 100%;opacity:0;transition:opacity .15s}.fxb.on{opacity:1}
+.fxb span{display:block;transform:translate(-50%,-100%);background:var(--sage);color:var(--on);font-weight:650;font-size:13px;padding:6px 11px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(30,42,34,.45)}
+/* 10 liquid heart */
+.fxh{position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;display:grid;place-content:center;justify-items:center;gap:10px;background:var(--scrim);opacity:0;transition:opacity .25s;color:var(--hero-ink);font-weight:650}.fxh.on{opacity:1}.hb,.hb>*,.hm>*{position:absolute;top:0;left:0;width:150px;height:138px}.hb{position:relative}.hm{clip-path:url(#fxc)}.hm .bg,.hm .sd{background:var(--sage)}.hm .bg{opacity:.18}.hm .sd{opacity:0}.lv svg{position:absolute;left:-150px;top:-15px;width:525px;height:180px;transform-origin:50% 8.3%}.hb .ho{overflow:visible}
+/* about */
+.stp{display:flex;gap:12px;align-items:center;padding:8px 0}.stp b.n{width:30px;height:30px;border-radius:50%;background:var(--sage2);color:var(--sage);display:grid;place-items:center;flex:none;font-size:14px}
+.lgl p{margin:0 0 6px;line-height:1.5}.lgl h3{margin:16px 0 4px;font-size:15px}
+.still #app.in::after,.still #menu.open button{animation:none}.still .mag,.still .mag .fxl,.still .search.fx *,.still #menu{transition:none}
+.abc{background:var(--card);border:1px solid var(--line);border-radius:28px;text-align:center;margin-bottom:0}
+.abc .glyph{margin:0 auto;width:auto}.gly-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gly-l{display:none}:root:not([data-theme="light"]) .gly-d{display:block}}
+:root[data-theme="dark"] .gly-l{display:none}:root[data-theme="dark"] .gly-d{display:block}
+.abg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.abt{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 8px 16px;display:grid;justify-items:center;gap:12px;color:var(--ink)}.abt b{font-size:13px;letter-spacing:3px;font-weight:700}
+.abp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:6px}.abp span{background:var(--sage2);border-radius:20px;padding:0 18px;min-height:40px;display:inline-flex;align-items:center;font-weight:550}

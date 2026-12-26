@@ -1,0 +1,10 @@
+# Vero's server. Deploy: cd server && npx wrangler deploy
+name = "aera-vero"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+[ai]
+binding = "AI"
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1101"
+simple = { limit = 8, period = 60 }
